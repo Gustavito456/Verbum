@@ -1,0 +1,5 @@
+{
+  "name": "Verbum",
+  "description": "A word-guessing game in the spirit of Term.ooo, but with unlimited rounds. Test your vocabulary and deductive logic by guessing a secret five-letter word in six tries. Track your statistics locally and play as much as you want.",
+  "requestFramePermissions": []
+}
