@@ -34,13 +34,32 @@ const Tile: React.FC<{ letter: string; state: LetterState; isRevealing: boolean;
     [LetterState.Tbd]: 'bg-transparent border-gray-400 text-white',
   };
 
-  const frontFaceClasses = `[transform:rotateX(0deg)] [backface-visibility:hidden] ${baseClasses} ${stateClasses[LetterState.Tbd]} ${!!letter && 'border-gray-300'}`;
-  const backFaceClasses = `absolute top-0 left-0 [transform:rotateX(180deg)] [backface-visibility:hidden] ${baseClasses} ${stateClasses[state]}`;
+  const frontFaceClasses = `${baseClasses} ${stateClasses[LetterState.Tbd]} ${!!letter && 'border-gray-300'}`;
+  const backFaceClasses = `absolute top-0 left-0 ${baseClasses} ${stateClasses[state]}`;
+
+  const commonStyle: React.CSSProperties = {
+    backfaceVisibility: 'hidden',
+    WebkitBackfaceVisibility: 'hidden',
+  };
+  
+  const frontFaceStyle: React.CSSProperties = {
+    ...commonStyle,
+    transform: isRevealed ? 'rotateX(-180deg)' : 'rotateX(0deg)',
+  };
+
+  const backFaceStyle: React.CSSProperties = {
+    ...commonStyle,
+    transform: isRevealed ? 'rotateX(0deg)' : 'rotateX(180deg)',
+  };
 
   return (
-    <div className="relative [perspective:1000px]">
-        <div className={`${frontFaceClasses} ${isRevealed ? '[transform:rotateX(-180deg)]' : ''}`}>{letter?.toUpperCase()}</div>
-        <div className={`${backFaceClasses} ${isRevealed ? '[transform:rotateX(0deg)]' : ''}`}>{letter?.toUpperCase()}</div>
+    <div className="relative" style={{ perspective: '1000px' }}>
+      <div style={frontFaceStyle} className={frontFaceClasses}>
+        {letter?.toUpperCase()}
+      </div>
+      <div style={backFaceStyle} className={backFaceClasses}>
+        {letter?.toUpperCase()}
+      </div>
     </div>
   );
 };
